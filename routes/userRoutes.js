@@ -1,6 +1,7 @@
 import express from 'express';
 import bcrypt from 'bcrypt';
 import pool from '../db/pool.js';
+import jwt from 'jsonwebtoken';
 
 const router = express.Router();
 
@@ -10,7 +11,7 @@ router.post('/register', async(req, res) => {
     try {
         // prüfen ob die email schon registiert ist 
         const [existing] = await pool.query(
-            'SELECT * FROM user WHERE email = ?',
+            'SELECT * FROM `user` WHERE email = ?',
             [email]
         );
 
@@ -23,7 +24,7 @@ router.post('/register', async(req, res) => {
 
         // Nutzer speichern
         await pool.query(
-            'INSERT INTO user (username, email, password) VALUES (?, ?, ?)',
+            'INSERT INTO `user` (username, email, password) VALUES (?, ?, ?)',
             [username, email, hashedPassword]
         )
 
@@ -32,6 +33,47 @@ router.post('/register', async(req, res) => {
     } catch (error) {
         console.error('Server error:', error);
         res.status(500).json({ error: 'Serverfehler' });
+    }
+})
+
+router.post('/login', async(req, res) => {
+    const { email, password } = req.body
+
+    try {
+        // Nutzer in DB suchen 
+        const [users] = await pool.query(
+            'SELECT * FROM `user` WHERE email = ?',
+            [email]
+        );
+
+        if (users.length === 0) {
+            return res.status(400).json({ message: 'Email not found' })
+        }
+
+        const user = users[0]
+
+        // Passwort prüfen
+        const isMatch = await bcrypt.compare(password, user.password)
+
+        if (!isMatch) {
+            return res.status(400).json({ message: 'Wrong password' })
+        }
+
+        // JWT Token erstellen 
+        const token = jwt.sign(
+            { id: user.id, username: user.username }, 
+            process.env.JWT_SECRET, 
+            { expiresIn: '24h' }
+        )
+
+        res.status(200).json({
+            message: 'Login successful',
+            token // (token: token)
+        })
+
+    } catch (error) {
+        console.error('Login error:', error)
+        res.status(500).json({ error: 'Server error'})
     }
 })
 
