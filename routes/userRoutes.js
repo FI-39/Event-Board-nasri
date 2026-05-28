@@ -2,6 +2,7 @@ import express from 'express';
 import bcrypt from 'bcrypt';
 import pool from '../db/pool.js';
 import jwt from 'jsonwebtoken';
+import verfiyToken from '../middelware/authMiddelware.js';
 
 const router = express.Router();
 
@@ -75,6 +76,14 @@ router.post('/login', async(req, res) => {
         console.error('Login error:', error)
         res.status(500).json({ error: 'Server error'})
     }
+})
+
+// Test Route - nur mit Token erreichbar
+router.get('/profile', verfiyToken, (req, res) => {
+    res.json({
+        message: 'You are logged in',
+        user: req.user
+    })
 })
 
 export default router;
