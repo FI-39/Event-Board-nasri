@@ -44,4 +44,36 @@ router.post('/', verfiyToken, async (req, res) => {
     }
 })
 
+// Event bearbeiten - Token nötig
+router.put('/:id', verfiyToken, async (req, res) => {
+    const { title, short_description, long_description } = req.body
+    const eventId = req.params.id
+
+    try {
+        // Event suchen
+        const [event] = await pool.query(
+            'SELECT * FROM event WHERE id = ? AND user_id = ?',
+            [eventId, req.user.id]
+        )
+
+        if (event.length === 0) {
+            return res.status(404).json({ message: 'Event not found' })
+        }
+
+        // Event bearbeiten 
+        await pool.query(
+            'UPDATE event SET title = ?, short_description = ?, long_description = ? WHERE id = ?',
+            [title, short_description, long_description, eventId]
+        )
+
+        res.status(200).json({ message: 'Event updated successfully' })
+
+    } catch (error) {
+        console.error('Update error: ', error)
+        res.status(500).json({ error: 'Server error' })
+    }
+})
+
+
+
 export default router
