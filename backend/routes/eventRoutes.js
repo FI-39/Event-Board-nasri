@@ -101,6 +101,31 @@ router.delete('/:id', verfiyToken, async (req, res) => {
     }
 })
 
+// Event veröffentlichen 
+router.put('/:id/publish', verfiyToken, async (req, res) => {
+    const eventId = req.params.id
 
+    try {
+        const [event] = await pool.query(
+            'SELECT * FROM event WHERE id = ? AND user_id = ?',
+            [eventId, req.user.id]
+        )
+
+        if (event.length === 0) {
+            return res.status(404).json({ message: 'Event not found' })
+        }
+
+        await pool.query(
+            'UPDATE event SET is_published = 1 WHERE id = ?',
+            [eventId]
+        )
+
+        res.status(200).json({ message: 'Event published successfully' })
+
+    } catch (error) {
+        console.error('Publish error:', error)
+        res.status(500).json({ error: 'Server error' })
+    }
+})
 
 export default router
