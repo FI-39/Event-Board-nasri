@@ -29,7 +29,7 @@ router.get('/my', verfiyToken, async (req, res) => {
     }
 })
 
-// Neues Event ersetllen - Token nötig
+// Neues Event ersetllen 
 router.post('/', verfiyToken, async (req, res) => {
     const { title, short_description, long_description } = req.body
 
@@ -44,7 +44,7 @@ router.post('/', verfiyToken, async (req, res) => {
     }
 })
 
-// Event bearbeiten - Token nötig
+// Event bearbeiten 
 router.put('/:id', verfiyToken, async (req, res) => {
     const { title, short_description, long_description } = req.body
     const eventId = req.params.id
@@ -70,6 +70,33 @@ router.put('/:id', verfiyToken, async (req, res) => {
 
     } catch (error) {
         console.error('Update error: ', error)
+        res.status(500).json({ error: 'Server error' })
+    }
+})
+
+// Event löschen
+router.delete('/:id', verfiyToken, async (req, res) => {
+    const eventId = req.params.id
+
+    try {
+        const [event] = await pool.query(
+            'SELECT * FROM event WHERE id = ? AND user_id = ?',
+            [eventId, req.user.id]
+        )
+
+        if (event.length === 0) {
+            return res.status(404).json({ message: 'Event nor found' })
+        }
+
+        await pool.query(
+            'DELETE FROM event WHERE id = ?',
+            [eventId]
+        )
+
+        res.status(200).json({ message: 'Event deleted successfully' })
+
+    } catch (error) {
+        console.error('Delete error:', error)
         res.status(500).json({ error: 'Server error' })
     }
 })
