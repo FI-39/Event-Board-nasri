@@ -1,13 +1,25 @@
+import { Link } from 'react-router-dom'
+
 function Navbar() {
     return (
-        <nav>
-            <h2>Event Board</h2>
-            <ul>
-                <li>Home</li>
-                <li>Events</li>
-                <li>Login</li>
-                <li>Register</li>
-            </ul>
+        <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div className='container'>
+                <Link className='navbar-brand' to="/">Event Board</Link>
+                <ul className='navbar-nav'>
+                    <li className='nav-item'>
+                        <Link className='nav-link' to="/">Home</Link>
+                    </li>
+                    <li className='nav-item'>
+                        <Link className='nav-link' to="/events">Events</Link>
+                    </li>
+                    <li className='nav-item'>
+                        <Link className='nav-link' to="/login">Login</Link>
+                    </li>
+                    <li className='nav-item'>
+                        <Link className='nav-link' to="/register">Regsiter</Link>
+                    </li>
+                </ul>
+            </div>
         </nav>
     )
 }
