@@ -1,15 +1,19 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
+import Home from './pages/Home'
+import Events from './pages/Events'
+import Login from './pages/Login'
+import Register from './pages/Register'
 
 function App() {
   return (
     <BrowserRouter>
       <Navbar />
       <Routes>
-        <Route path="/" element={<h1>Startseite</h1>} />
-        <Route path="/events" element={<h1>Events</h1>} />
-        <Route path="/login" element={<h1>Login</h1>} />
-        <Route path="/register" element={<h1>Register</h1>} />
+        <Route path="/" element={ <Home />} />
+        <Route path="/events" element={ <Events /> } />
+        <Route path="/login" element={ <Login/> } />
+        <Route path="/register" element={ <Register/> } />
       </Routes>
     </BrowserRouter>
   )
