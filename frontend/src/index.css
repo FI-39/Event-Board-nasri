@@ -109,3 +109,31 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+.passwordWrapper {
+  position: relative;
+}
+
+.passwordInput {
+  padding-right: 45px;
+}
+
+.eyeButton {
+  position: absolute;
+  right: 12px;
+  top: 18px;
+  transform: translateY(-50%);
+
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+
+  cursor: pointer;
+  font-size: 18px;
+  color: #333;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

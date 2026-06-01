@@ -1,4 +1,6 @@
 import { useState } from "react"
+import axios from 'axios'
+import { FaEye, FaEyeSlash } from 'react-icons/fa'
 import draw1 from '../assets/draw1.png'
 
 function Register() {
@@ -7,10 +9,13 @@ function Register() {
     const [password, setPassword] = useState('')
     const [repeatPassword, setRepeatPassword] = useState('')
     const [error, setError] = useState('')
+    const [showPassword, setShowPassword] = useState(false)
+    const [showRepeatPassword, setShowRepeatPassword] = useState(false)
 
     const handleSubmit = async (e) => {
         e.preventDefault()
 
+        // Passwort Regeln prüfen
         const passwordRegex = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/
 
         if (!passwordRegex.test(password)) {
@@ -18,9 +23,25 @@ function Register() {
             return
         }
 
+        // Passwörter übereinstimmen
         if (password !== repeatPassword) {
             setError("Passwörter stimmen nicht überein");
             return;
+        }
+
+        try {
+            const response = await axios.post('http://meinprojekt.local:5000/api/users/register',
+                {
+                    username,
+                    email, 
+                    password,
+                    repeatPassword
+                }
+            )
+            console.log(response.data)
+
+        } catch (error) {
+            setError(error.response.data.message)
         }
 
         console.log(username, email, password, repeatPassword)
@@ -89,14 +110,24 @@ function Register() {
 
                                                 <div
                                                     data-mdb-input-init=""
-                                                    className="form-outline flex-fill mb-0"
+                                                    className="form-outline flex-fill mb-0 passwordWrapper"
                                                 >
                                                     <input
-                                                        type="password"
+                                                        type={showPassword ? "text" : "password"}
+                                                        value={password}
                                                         id="form3Example4c"
-                                                        className="form-control"
+                                                        className="form-control passwordInput"
                                                         onChange={(e) => setPassword(e.target.value)}
                                                     />
+
+                                                    <button
+                                                        type="button"
+                                                        className="eyeButton"
+                                                        onClick={() => setShowPassword(!showPassword)}
+                                                    >
+                                                        {showPassword ? <FaEyeSlash /> : <FaEye />}
+                                                    </button>
+
                                                     <label
                                                         className="form-label"
                                                         htmlFor="form3Example4c"
@@ -105,20 +136,28 @@ function Register() {
                                                     </label>
                                                 </div>
                                             </div>
-
                                             <div className="d-flex flex-row align-items-center mb-4">
                                                 <i className="fas fa-key fa-lg me-3 fa-fw"></i>
 
                                                 <div
                                                     data-mdb-input-init=""
-                                                    className="form-outline flex-fill mb-0"
+                                                    className="form-outline flex-fill mb-0 passwordWrapper"
                                                 >
                                                     <input
-                                                        type="password"
+                                                        type={showRepeatPassword ? "text" : "password"}
+                                                        value={repeatPassword}
                                                         id="form3Example4cd"
-                                                        className="form-control"
+                                                        className="form-control passwordInput"
                                                         onChange={(e) => setRepeatPassword(e.target.value)}
                                                     />
+
+                                                    <button
+                                                        type="button"
+                                                        className="eyeButton"
+                                                        onClick={() => setShowRepeatPassword(!showRepeatPassword)}
+                                                    >
+                                                        {showRepeatPassword ? <FaEyeSlash /> : <FaEye />}
+                                                    </button>
                                                     <label
                                                         className="form-label"
                                                         htmlFor="form3Example4cd"
