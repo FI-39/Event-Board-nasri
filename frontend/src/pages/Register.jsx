@@ -6,15 +6,23 @@ function Register() {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [repeatPassword, setRepeatPassword] = useState('')
+    const [error, setError] = useState('')
 
     const handleSubmit = async (e) => {
         e.preventDefault()
 
+        const passwordRegex = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/
+
+        if (!passwordRegex.test(password)) {
+            setError('Passwort muss mindestens 8 Zeichen, einen Großbuchstaben, eine Zahl und ein Sonderzeichen enthalten!')
+            return
+        }
+
         if (password !== repeatPassword) {
-            console.log("Passwörter stimmen nicht überein");
+            setError("Passwörter stimmen nicht überein");
             return;
         }
-        
+
         console.log(username, email, password, repeatPassword)
     }
 
@@ -135,6 +143,12 @@ function Register() {
                                                     <a href="#!">Terms of service</a>
                                                 </label>
                                             </div>
+
+                                            {error && (
+                                                <div className="alert alert-danger">
+                                                    {error}
+                                                </div>
+                                            )}
 
                                             <div className="d-flex justify-content-center mx-4 mb-3 mb-lg-4">
                                                 <button
