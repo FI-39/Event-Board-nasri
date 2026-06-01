@@ -7,7 +7,11 @@ import verfiyToken from '../middelware/authMiddelware.js';
 const router = express.Router();
 
 router.post('/register', async(req, res) => {
-    const { username, email, password } = req.body
+    const { username, email, password, repeatPassword } = req.body
+
+    if (password !== repeatPassword) {
+        return res.status(400).json({ message: 'Passwörter stimmen nicht überein' });
+    }
 
     try {
         // prüfen ob die email schon registiert ist 
