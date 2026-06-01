@@ -11,21 +11,35 @@ function Register() {
     const [error, setError] = useState('')
     const [showPassword, setShowPassword] = useState(false)
     const [showRepeatPassword, setShowRepeatPassword] = useState(false)
+    const [successMessage, setSuccessMessage] = useState('')
 
     const handleSubmit = async (e) => {
         e.preventDefault()
+
+        setError('')
+        setSuccessMessage('')
 
         // Passwort Regeln prüfen
         const passwordRegex = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/
 
         if (!passwordRegex.test(password)) {
             setError('Passwort muss mindestens 8 Zeichen, einen Großbuchstaben, eine Zahl und ein Sonderzeichen enthalten!')
+
+            setTimeout(() => {
+                setError('')
+            }, 5000)
+
             return
         }
 
         // Passwörter übereinstimmen
         if (password !== repeatPassword) {
             setError("Passwörter stimmen nicht überein");
+
+            setTimeout(() => {
+                setError('')
+            }, 5000)
+
             return;
         }
 
@@ -40,8 +54,23 @@ function Register() {
             )
             console.log(response.data)
 
+            setSuccessMessage('Registration successful. Your account has been saved.')
+
+            setUsername('')
+            setEmail('')
+            setPassword('')
+            setRepeatPassword('')
+
+            setTimeout(() =>{
+                setSuccessMessage('')
+            }, 5000)
+
         } catch (error) {
-            setError(error.response.data.message)
+            setError(error.response.data.message || 'Registration failed. Please try again.')
+
+            setTimeout(() => {
+                setError('')
+            }, 5000)
         }
 
         console.log(username, email, password, repeatPassword)
@@ -70,6 +99,7 @@ function Register() {
                                                 >
                                                     <input
                                                         type="text"
+                                                        value={username}
                                                         id="form3Example1c"
                                                         className="form-control"
                                                         onChange={(e) => setUsername(e.target.value)}
@@ -92,6 +122,7 @@ function Register() {
                                                 >
                                                     <input
                                                         type="email"
+                                                        value={email}
                                                         id="form3Example3c"
                                                         className="form-control"
                                                         onChange={(e) => setEmail(e.target.value)}
@@ -186,6 +217,12 @@ function Register() {
                                             {error && (
                                                 <div className="alert alert-danger">
                                                     {error}
+                                                </div>
+                                            )}
+
+                                            {successMessage && (
+                                                <div className="alert alert-success">
+                                                    {successMessage}
                                                 </div>
                                             )}
 
