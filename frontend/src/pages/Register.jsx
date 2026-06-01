@@ -1,9 +1,11 @@
 import { useState } from "react"
 import axios from 'axios'
+import { useNavigate } from 'react-router-dom'
 import { FaEye, FaEyeSlash } from 'react-icons/fa'
 import draw1 from '../assets/draw1.png'
 
 function Register() {
+    const navigate = useNavigate()
     const [username, setUsername] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
@@ -11,7 +13,7 @@ function Register() {
     const [error, setError] = useState('')
     const [showPassword, setShowPassword] = useState(false)
     const [showRepeatPassword, setShowRepeatPassword] = useState(false)
-    const [successMessage, setSuccessMessage] = useState('')
+    const [successMessage, setSuccessMessage] = useState('')    
 
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -53,6 +55,7 @@ function Register() {
                 }
             )
             console.log(response.data)
+            navigate('/login')
 
             setSuccessMessage('Registration successful. Your account has been saved.')
 
