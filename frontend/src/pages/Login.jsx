@@ -10,7 +10,7 @@ import {
 } from "react-icons/fa"
 import draw1 from '../assets/draw1.png'
 
-function Login () {
+function Login ({ onLogin }) {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [error, setError] = useState('')
@@ -25,7 +25,12 @@ function Login () {
                 password
             })
             localStorage.setItem('token', response.data.token)
+            localStorage.setItem('userId', response.data.userId)
+
+            // App.jsx informierern 
+            onLogin(response.data.userId)
             navigate('/')
+
         } catch (error) {
             setError(error.response.data.message)
         }

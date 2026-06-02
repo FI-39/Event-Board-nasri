@@ -6,7 +6,7 @@ import verfiyToken from '../middelware/authMiddelware.js';
 
 const router = express.Router();
 
-router.post('/register', async(req, res) => {
+router.post('/register', async (req, res) => {
     const { username, email, password, repeatPassword } = req.body
 
     if (password !== repeatPassword) {
@@ -41,7 +41,7 @@ router.post('/register', async(req, res) => {
     }
 })
 
-router.post('/login', async(req, res) => {
+router.post('/login', async (req, res) => {
     const { email, password } = req.body
 
     try {
@@ -66,19 +66,20 @@ router.post('/login', async(req, res) => {
 
         // JWT Token erstellen 
         const token = jwt.sign(
-            { id: user.id, username: user.username }, 
-            process.env.JWT_SECRET, 
+            { id: user.id, username: user.username },
+            process.env.JWT_SECRET,
             { expiresIn: '24h' }
         )
 
         res.status(200).json({
             message: 'Login successful',
-            token // (token: token)
+            token, // (token: token)
+            userId: user.id
         })
 
     } catch (error) {
         console.error('Login error:', error)
-        res.status(500).json({ error: 'Server error'})
+        res.status(500).json({ error: 'Server error' })
     }
 })
 
