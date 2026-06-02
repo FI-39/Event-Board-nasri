@@ -16,6 +16,28 @@ router.get('/', async (req, res) => {
     }
 })
 
+// Ein einzelnes Event - kein Token nötig
+router.get('/:id', async (req, res) => {
+    const eventId = req.params.id
+
+    try {
+        const [events] = await pool.query(
+            'SELECT * FROM event WHERE id = ? AND is_published = 1',
+            [eventId]
+        )
+
+        if (events.length === 0) {
+            return res.status(404).json({ message: 'Event not found' })
+        }
+
+        res.status(200).json(events[0])
+
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ error: 'Server error' })
+    }
+})
+
 // Eignen Events anschauen - Token nötig
 router.get('/my', verfiyToken, async (req, res) => {
     try {
