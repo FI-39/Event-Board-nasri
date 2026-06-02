@@ -20,11 +20,16 @@ function Navbar({ isLoggedIn, onLogout }) {
                         <Link className='nav-link' to="/events">Events</Link>
                     </li>
                     {isLoggedIn ? (
-                        <li className='nav-item'>
-                            <button className='btn btn-link nav-link' onClick={onLogout}>
-                                Logout
-                            </button>
-                        </li>
+                        <>
+                            <li className='nav-item'>
+                                <Link className='nav-link' to="/my-events">Meine Events</Link>
+                            </li>
+                            <li className='nav-item'>
+                                <button className='btn btn-link nav-link' onClick={onLogout}>
+                                    Logout
+                                </button>
+                            </li>
+                        </>
                     ) : (
                         <>
                             <li className='nav-item'>

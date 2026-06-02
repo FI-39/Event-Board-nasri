@@ -6,10 +6,12 @@ import Events from './pages/Events'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import EventDetail from './pages/EventDetail'
+import ProtectedRoute from './components/ProtectedRoute'
+import MyEvents from './pages/MyEvents'
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
-  const [userId, setUserId] = useState(null)
+  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem('token'))
+  const [userId, setUserId] = useState(localStorage.getItem('userId'))
 
   useEffect(() => {
     const token = localStorage.getItem('token')
@@ -42,6 +44,11 @@ function App() {
         <Route path="/login" element={<Login onLogin={handleLogin} />} />
         <Route path="/register" element={<Register />} />
         <Route path="/events/:id" element={<EventDetail/>}/>
+        <Route path="/my-events" element={
+          <ProtectedRoute isLoggedIn={isLoggedIn}>
+            <MyEvents />
+          </ProtectedRoute>
+        } />
       </Routes>
     </>
   )
