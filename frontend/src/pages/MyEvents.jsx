@@ -54,6 +54,21 @@ function MyEvents() {
             console.error(error)
         }
     }
+
+    const handlePublish = async (eventId) => {
+        try {
+            await axios.put(`http://meinprojekt.local:5000/api/events/${eventId}/publish`, {}, {
+                headers: { Authorization: token }
+            })
+            setEvents(events.map(event =>
+                event.id === eventId
+                    ? { ...event, is_published: 1 }
+                    : event
+            ))
+        } catch (error) {
+            console.error(error)
+        }
+    }
     return (
         <div className="container mt-4">
             <div className="d-flex justify-content-between mb-4">
@@ -75,7 +90,10 @@ function MyEvents() {
                                     <p>Status: {event.is_published ? '✅ Veröffentlicht' : '⏳ Entwurf'}</p>
                                     <div className='d-flex gap-2'>
                                         {!event.is_published && (
-                                            <button className='btn btn-success btn-sm'>
+                                            <button 
+                                                className='btn btn-success btn-sm'
+                                                onClick={() => handlePublish(event.id)}
+                                            >
                                                 Veröffentlichen
                                             </button>
                                         )}
