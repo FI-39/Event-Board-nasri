@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
 import axios from 'axios'
+import EventCard from '../components/EventCard.jsx'
 
 function Events() {
     const [events, setEvents] = useState([])
@@ -13,15 +14,10 @@ function Events() {
     return (
         <div className="container mt-4">
             <h1>Events</h1>
-            <div className="'row">
+            <div className="row">
                 {events.map(event => (
                     <div className="col-md-4 mb-4" key={event.id}>
-                        <div className="card">
-                            <div className="card-body">
-                                <h5 className="card-title">{event.title}</h5>
-                                <p className="card-text">{event.short_description}</p>
-                            </div>
-                        </div>
+                        <EventCard event={event} />
                     </div>
                 ))}
             </div>

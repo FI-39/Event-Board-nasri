@@ -1,0 +1,23 @@
+function EventCard({ event }) {
+    return (
+        <div className="card h-100 shadow-sm">
+            <img
+                src={event.image || 'https://placehold.co/300x200'}
+                className="card-img-top"
+                alt={event.title}
+                style={{ height: '200px', objectFit: 'cover' }}
+            />
+            <div className="card-body">
+                <h5 className="card-title">{event.title}</h5>
+                <p className="card-text">{event.short_description}</p>
+            </div>
+            <div className="card-footer">
+                <button className="btn btn-primary btn-sm">
+                    Details anzeigen
+                </button>
+            </div>
+        </div>
+    )
+}
+
+export default EventCard
