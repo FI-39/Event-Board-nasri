@@ -1,6 +1,7 @@
 import express from 'express';
 import pool from '../db/pool.js';
 import verfiyToken from '../middelware/authMiddelware.js';
+import upload from '../middelware/upload.js'
 
 const router = express.Router();
 
@@ -52,13 +53,14 @@ router.get('/:id', async (req, res) => {
 })
 
 // Neues Event ersetllen 
-router.post('/', verfiyToken, async (req, res) => {
+router.post('/', verfiyToken, upload.single('image'), async (req, res) => {
     const { title, short_description, long_description } = req.body
+    const image = req.file ? req.file.filename : null
 
     try {
         await pool.query(
-            'INSERT INTO event (title, short_description, long_description, user_id) VALUES (?, ?, ?, ?)',
-            [title, short_description, long_description, req.user.id]
+            'INSERT INTO event (title, short_description, long_description, image, user_id) VALUES (?, ?, ?, ?, ?)',
+            [title, short_description, long_description, image, req.user.id]
         )
         res.status(201).json({ message: 'Event created successfully' })
     } catch (error) {

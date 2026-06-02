@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import pool from './db/pool.js';
 import userRoutes from './routes/userRoutes.js';
 import eventRoutes from './routes/eventRoutes.js';
+import path from 'path'
 
 dotenv.config()
 
@@ -13,6 +14,9 @@ app.use(cors())
 app.use(express.json())
 app.use('/api/users', userRoutes)
 app.use('/api/events', eventRoutes)
+app.use(express.static(
+    path.join(import.meta.dirname, 'public')
+))
 
 pool.getConnection()
     .then(() => console.log('Database connected!'))

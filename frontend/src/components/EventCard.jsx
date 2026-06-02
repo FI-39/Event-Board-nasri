@@ -6,7 +6,9 @@ function EventCard({ event }) {
     return (
         <div className="card h-100 shadow-sm">
             <img
-                src={event.image || 'https://placehold.co/300x200'}
+                src={event.image
+                    ? `http://meinprojekt.local:5000/uploads/${event.image}`
+                    : 'https://placehold.co/300x200'}
                 className="card-img-top"
                 alt={event.title}
                 style={{ height: '200px', objectFit: 'cover' }}
