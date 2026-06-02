@@ -41,7 +41,7 @@ function Login () {
 
                                 <h2 className="text-center mb-4">Sign in</h2>
 
-                                <form>
+                                <form onSubmit={handleSubmit}>
                                     <div
                                         data-mdb-input-init=""
                                         className="form-outline mb-4"
