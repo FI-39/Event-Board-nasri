@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import Events from './pages/Events'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import EventDetail from './pages/EventDetail'
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
@@ -40,6 +41,7 @@ function App() {
         <Route path="/events" element={<Events />} />
         <Route path="/login" element={<Login onLogin={handleLogin} />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/events/:id" element={<EventDetail/>}/>
       </Routes>
     </>
   )

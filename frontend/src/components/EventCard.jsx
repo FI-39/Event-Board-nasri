@@ -1,4 +1,8 @@
+import { useNavigate } from "react-router-dom"
+
 function EventCard({ event }) {
+    const navigate = useNavigate()
+
     return (
         <div className="card h-100 shadow-sm">
             <img
@@ -12,7 +16,10 @@ function EventCard({ event }) {
                 <p className="card-text">{event.short_description}</p>
             </div>
             <div className="card-footer">
-                <button className="btn btn-primary btn-sm">
+                <button 
+                    className="btn btn-primary btn-sm"
+                    onClick={() => navigate(`/events/${event.id}`)}
+                >
                     Details anzeigen
                 </button>
             </div>
