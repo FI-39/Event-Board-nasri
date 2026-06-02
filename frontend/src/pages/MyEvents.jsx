@@ -41,6 +41,19 @@ function MyEvents() {
             console.error(error)
         }
     }
+
+    const handleDelete = async (eventId) => {
+        if (!window.confirm('Event wirklich löschen?')) return
+
+        try {
+            await axios.delete(`http://meinprojekt.local:5000/api/events/${eventId}`, {
+                headers: { Authorization: token }
+            })
+            setEvents(events.filter(event => event.id !== eventId))
+        } catch (error) {
+            console.error(error)
+        }
+    }
     return (
         <div className="container mt-4">
             <div className="d-flex justify-content-between mb-4">
@@ -69,7 +82,10 @@ function MyEvents() {
                                         <button className='btn btn-warning btn-sm'>
                                             Bearbeiten
                                         </button>
-                                        <button className='btn btn-danger btn-sm'>
+                                        <button
+                                            className='btn btn-danger btn-sm'
+                                            onClick={() => handleDelete(event.id)}
+                                        >
                                             Löschen
                                         </button>
                                     </div>
