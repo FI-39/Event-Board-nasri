@@ -10,6 +10,9 @@ function MyEvents() {
     const [shortDescription, setShortDescription] = useState('')
     const [longDescription, setLongDescription] = useState('')
 
+    const [showEditModal, setShowEditModal] = useState(false)
+    const [editEvent, setEditEvent] = useState(null)
+
     useEffect(() => {
         axios.get('http://meinprojekt.local:5000/api/events/my', {
             headers: {
@@ -69,6 +72,32 @@ function MyEvents() {
             console.error(error)
         }
     }
+
+    const handleEdit = (event) => {
+        setEditEvent(event)
+        setShowEditModal(true)
+    }
+
+    const handleUpdate = async (e) => {
+        e.preventDefault()
+        try {
+            await axios.put(`http://meinprojekt.local:5000/api/events/${editEvent.id}`, {
+                title: editEvent.title,
+                short_description: editEvent.short_description,
+                long_description: editEvent.long_description
+            }, {
+                headers: { Authorization: token }
+            })
+            setShowEditModal(false)
+            setEvents(events.map(event =>
+                event.id === editEvent.id ? editEvent : event
+            ))
+        } catch (error) {
+            console.error(error)
+        }
+    }
+
+
     return (
         <div className="container mt-4">
             <div className="d-flex justify-content-between mb-4">
@@ -97,7 +126,10 @@ function MyEvents() {
                                                 Veröffentlichen
                                             </button>
                                         )}
-                                        <button className='btn btn-warning btn-sm'>
+                                        <button 
+                                            className='btn btn-warning btn-sm'
+                                            onClick={() => handleEdit(event)}
+                                        >
                                             Bearbeiten
                                         </button>
                                         <button
@@ -113,22 +145,23 @@ function MyEvents() {
                     ))
                 )}
 
-                {showModal && (
+                {showEditModal && editEvent && (
                     <div className="modal show d-block" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
                         <div className="modal-dialog">
                             <div className="modal-content">
                                 <div className="modal-header">
-                                    <h5 className="modal-title">Neues Event erstellen</h5>
-                                    <button className="btn-close" onClick={() => setShowModal(false)}></button>
+                                    <h5 className="modal-title">Event bearbeiten</h5>
+                                    <button className="btn-close" onClick={() => setShowEditModal(false)}></button>
                                 </div>
-                                <form onSubmit={handleCreate}>
+                                <form onSubmit={handleUpdate}>
                                     <div className="modal-body">
                                         <div className="mb-3">
                                             <label>Titel</label>
                                             <input
                                                 type="text"
                                                 className="form-control"
-                                                onChange={(e) => setTitle(e.target.value)}
+                                                value={editEvent.title}
+                                                onChange={(e) => setEditEvent({ ...editEvent, title: e.target.value })}
                                             />
                                         </div>
                                         <div className="mb-3">
@@ -136,23 +169,25 @@ function MyEvents() {
                                             <input
                                                 type="text"
                                                 className="form-control"
-                                                onChange={(e) => setShortDescription(e.target.value)}
+                                                value={editEvent.short_description}
+                                                onChange={(e) => setEditEvent({ ...editEvent, short_description: e.target.value })}
                                             />
                                         </div>
                                         <div className="mb-3">
                                             <label>Langbeschreibung</label>
                                             <textarea
                                                 className="form-control"
-                                                onChange={(e) => setLongDescription(e.target.value)}
+                                                value={editEvent.long_description}
+                                                onChange={(e) => setEditEvent({ ...editEvent, long_description: e.target.value })}
                                             />
                                         </div>
                                     </div>
                                     <div className="modal-footer">
-                                        <button type="button" className="btn btn-secondary" onClick={() => setShowModal(false)}>
+                                        <button type="button" className="btn btn-secondary" onClick={() => setShowEditModal(false)}>
                                             Abbrechen
                                         </button>
                                         <button type="submit" className="btn btn-primary">
-                                            Erstellen
+                                            Speichern
                                         </button>
                                     </div>
                                 </form>
