@@ -16,6 +16,19 @@ router.get('/', async (req, res) => {
     }
 })
 
+// Eignen Events anschauen - Token nötig
+router.get('/my', verfiyToken, async (req, res) => {
+    try {
+        const [events] = await pool.query(
+            'SELECT * FROM event WHERE user_id = ?',
+            [req.user.id]
+        )
+        res.status(200).json(events)
+    } catch (error) {
+        res.status(500).json({ error: 'Server error' })
+    }
+})
+
 // Ein einzelnes Event - kein Token nötig
 router.get('/:id', async (req, res) => {
     const eventId = req.params.id
@@ -34,19 +47,6 @@ router.get('/:id', async (req, res) => {
 
     } catch (error) {
         console.error(error)
-        res.status(500).json({ error: 'Server error' })
-    }
-})
-
-// Eignen Events anschauen - Token nötig
-router.get('/my', verfiyToken, async (req, res) => {
-    try {
-        const [events] = await pool.query(
-            'SELECT * FROM event WHERE user_id = ?',
-            [req.user.id]
-        )
-        res.status(200).json(events)
-    } catch (error) {
         res.status(500).json({ error: 'Server error' })
     }
 })
