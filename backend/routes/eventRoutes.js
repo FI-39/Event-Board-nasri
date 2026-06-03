@@ -36,7 +36,7 @@ router.get('/:id', async (req, res) => {
 
     try {
         const [events] = await pool.query(
-            'SELECT * FROM event WHERE id = ? AND is_published = 1',
+            'SELECT event.*, user.username FROM event JOIN user ON event.user_id = user.id WHERE event.is_published = 1',
             [eventId]
         )
 

@@ -16,8 +16,23 @@ function EventDetail() {
 
     return (
         <div className="container mt-4">
-            <h1>{event.title}</h1>
-            <p>{event.long_description}</p>
+            <div className="row">
+                <div className="col-md-6">
+                    <img
+                        src={event.image
+                            ? `http://meinprojekt.local:5000/uploads/${event.image}`
+                            : 'https://placehold.co/600x400'}
+                        className="img-fluid rounded"
+                        alt={event.title}
+                    />
+                </div>
+                <div className="col-md-6">
+                    <h1>{event.title}</h1>
+                    <p className="text-muted">👤 {event.username}</p>
+                    <hr />
+                    <p>{event.long_description}</p>
+                </div>
+            </div>
         </div>
     )
 }
