@@ -9,7 +9,7 @@ const router = express.Router();
 router.get('/', async (req, res) => {
     try {
         const [events] = await pool.query(
-            'SELECT * FROM event WHERE is_published = 1'
+            'SELECT event.*, user.username FROM event JOIN user ON event.user_id = user.id WHERE event.is_published = 1'
         )
         res.status(200).json(events)
     } catch (error) {

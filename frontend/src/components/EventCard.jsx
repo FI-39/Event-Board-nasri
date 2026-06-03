@@ -14,6 +14,7 @@ function EventCard({ event }) {
                 style={{ height: '200px', objectFit: 'cover' }}
             />
             <div className="card-body">
+                <p className="text-muted">👤 {event.username}</p>
                 <h5 className="card-title">{event.title}</h5>
                 <p className="card-text">{event.short_description}</p>
             </div>

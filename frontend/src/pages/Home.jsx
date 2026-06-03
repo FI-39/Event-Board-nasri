@@ -25,7 +25,7 @@ function Home() {
                     <hr className="my-4 border-white" />
                     <p>Entdecke aktuelle Veranstaltungen oder erstelle deine eigenen!</p>
                     <div className="d-flex gap-3 justify-content-center mt-4">
-                        <Link to="/events" className="btn btn-primary btn-lg">
+                        <Link to="/events" className="btn btn-outline-light btn-lg">
                             Events ansehen
                         </Link>
                         <Link to="/register" className="btn btn-outline-light btn-lg">
