@@ -6,7 +6,7 @@ function Events() {
     const [events, setEvents] = useState([])
 
     useEffect(() => {
-        axios.get('http://meinprojekt.local:5000/api/events')
+        axios.get(`${import.meta.env.VITE_API_URL}/api/events`)
         .then(responce => setEvents(responce.data))
         .catch(error => console.error(error))
     }, [])

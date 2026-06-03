@@ -7,7 +7,7 @@ function EventCard({ event }) {
         <div className="card h-100 shadow-sm">
             <img
                 src={event.image
-                    ? `http://meinprojekt.local:5000/uploads/${event.image}`
+                    ? `${import.meta.env.VITE_API_URL}/uploads/${event.image}`
                     : 'https://placehold.co/300x200'}
                 className="card-img-top"
                 alt={event.title}

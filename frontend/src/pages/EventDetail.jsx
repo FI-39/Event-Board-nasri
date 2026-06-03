@@ -7,7 +7,7 @@ function EventDetail() {
     const [event, setEvent] = useState(null)
 
     useEffect(() => {
-        axios.get(`http://meinprojekt.local:5000/api/events/${id}`)
+        axios.get(`${import.meta.env.VITE_API_URL}/api/events/${id}`)
             .then(response => setEvent(response.data))
             .catch(error => console.error(error))
     }, [id])
@@ -20,7 +20,7 @@ function EventDetail() {
                 <div className="col-md-6">
                     <img
                         src={event.image
-                            ? `http://meinprojekt.local:5000/uploads/${event.image}`
+                            ? `${import.meta.env.VITE_API_URL}/uploads/${event.image}`
                             : 'https://placehold.co/600x400'}
                         className="img-fluid rounded"
                         alt={event.title}

@@ -16,7 +16,7 @@ function MyEvents() {
     const [image, setImage] = useState(null)
 
     useEffect(() => {
-        axios.get('http://meinprojekt.local:5000/api/events/my', {
+        axios.get(`${import.meta.env.VITE_API_URL}/api/events/my`, {
             headers: {
                 Authorization: token
             }
@@ -36,13 +36,13 @@ function MyEvents() {
                 formData.append('image', image)
             }
 
-            await axios.post('http://meinprojekt.local:5000/api/events', formData, {
+            await axios.post(`${import.meta.env.VITE_API_URL}/api/events`, formData, {
                 headers: {
                     Authorization: token
                 }
             })
             setShowModal(false)
-            const response = await axios.get('http://meinprojekt.local:5000/api/events/my', {
+            const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/events/my`, {
                 headers: { Authorization: token }
             })
             setEvents(response.data)
@@ -55,7 +55,7 @@ function MyEvents() {
         if (!window.confirm('Event wirklich löschen?')) return
 
         try {
-            await axios.delete(`http://meinprojekt.local:5000/api/events/${eventId}`, {
+            await axios.delete(`${import.meta.env.VITE_API_URL}/api/events/${eventId}`, {
                 headers: { Authorization: token }
             })
             setEvents(events.filter(event => event.id !== eventId))
@@ -66,7 +66,7 @@ function MyEvents() {
 
     const handlePublish = async (eventId) => {
         try {
-            await axios.put(`http://meinprojekt.local:5000/api/events/${eventId}/publish`, {}, {
+            await axios.put(`${import.meta.env.VITE_API_URL}/api/events/${eventId}/publish`, {}, {
                 headers: { Authorization: token }
             })
             setEvents(events.map(event =>
@@ -87,7 +87,7 @@ function MyEvents() {
     const handleUpdate = async (e) => {
         e.preventDefault()
         try {
-            await axios.put(`http://meinprojekt.local:5000/api/events/${editEvent.id}`, {
+            await axios.put(`${import.meta.env.VITE_API_URL}/api/events/${editEvent.id}`, {
                 title: editEvent.title,
                 short_description: editEvent.short_description,
                 long_description: editEvent.long_description
