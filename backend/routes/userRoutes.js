@@ -7,11 +7,7 @@ import verfiyToken from '../middelware/authMiddelware.js';
 const router = express.Router();
 
 router.post('/register', async (req, res) => {
-    const { username, email, password, repeatPassword } = req.body
-
-    if (password !== repeatPassword) {
-        return res.status(400).json({ message: 'Passwörter stimmen nicht überein' });
-    }
+    const { username, email, password } = req.body
 
     try {
         // prüfen ob die email schon registiert ist 
@@ -22,6 +18,14 @@ router.post('/register', async (req, res) => {
 
         if (existing.length > 0) {
             return res.status(400).json({ message: 'Email already exists!' })
+        }
+
+        // 2. Passwort Anforderungen prüfen
+        const passwordRegex = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/
+        if (!passwordRegex.test(password)) {
+            return res.status(400).json({
+                message: 'Password must contain at least 8 characters, one uppercase letter, one number and one special character!'
+            })
         }
 
         // Passwort hashing
