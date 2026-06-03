@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import axios from 'axios'
+import myEventsBg from '../assets/event.jpg'
 
 function MyEvents() {
     const [events, setEvents] = useState([])
@@ -105,170 +106,177 @@ function MyEvents() {
 
 
     return (
-        <div className="container mt-4">
-            <div className="d-flex justify-content-between mb-4">
-                <h1>Meine Events</h1>
-                <button 
-                    className="btn btn-primary" 
-                    onClick={() => {
-                        console.log('Button geklickt')
-                        setShowModal(true)
-                    }}
-                >
-                    + Neues Event
-                </button>
-            </div>
-            <div className="row">
-                {events.length === 0 ? (
-                    <p>Noch keine Events erstellt!</p>
-                ) : (
-                    events.map(event => (
-                        <div className="col-md-4 mb-4" key={event.id}>
-                            <div className="card">
-                                <div className="card-body">
-                                    <h5>{event.title}</h5>
-                                    <p>{event.short_description}</p>
-                                    <p>Status: {event.is_published ? '✅ Veröffentlicht' : '⏳ Entwurf'}</p>
-                                    <div className='d-flex gap-2'>
-                                        {!event.is_published && (
-                                            <button 
-                                                className='btn btn-success btn-sm'
-                                                onClick={() => handlePublish(event.id)}
+        <div style={{
+            backgroundImage: `url(${myEventsBg})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            minHeight: '100vh'
+        }}>
+            <div className="container mt-4">
+                <div className="d-flex justify-content-between mb-4">
+                    <h1>Meine Events</h1>
+                    <button
+                        className="btn btn-primary"
+                        onClick={() => {
+                            console.log('Button geklickt')
+                            setShowModal(true)
+                        }}
+                    >
+                        + Neues Event
+                    </button>
+                </div>
+                <div className="row">
+                    {events.length === 0 ? (
+                        <p>Noch keine Events erstellt!</p>
+                    ) : (
+                        events.map(event => (
+                            <div className="col-md-4 mb-4" key={event.id}>
+                                <div className="card">
+                                    <div className="card-body">
+                                        <h5>{event.title}</h5>
+                                        <p>{event.short_description}</p>
+                                        <p>Status: {event.is_published ? 'Veröffentlicht' : 'Entwurf'}</p>
+                                        <div className='d-flex gap-2'>
+                                            {!event.is_published && (
+                                                <button
+                                                    className='btn btn-success btn-sm'
+                                                    onClick={() => handlePublish(event.id)}
+                                                >
+                                                    Veröffentlichen
+                                                </button>
+                                            )}
+                                            <button
+                                                className='btn btn-warning btn-sm'
+                                                onClick={() => handleEdit(event)}
                                             >
-                                                Veröffentlichen
+                                                Bearbeiten
                                             </button>
-                                        )}
-                                        <button 
-                                            className='btn btn-warning btn-sm'
-                                            onClick={() => handleEdit(event)}
-                                        >
-                                            Bearbeiten
-                                        </button>
-                                        <button
-                                            className='btn btn-danger btn-sm'
-                                            onClick={() => handleDelete(event.id)}
-                                        >
-                                            Löschen
-                                        </button>
+                                            <button
+                                                className='btn btn-danger btn-sm'
+                                                onClick={() => handleDelete(event.id)}
+                                            >
+                                                Löschen
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    ))
-                )}
+                        ))
+                    )}
 
-                {showModal && (
-                    <div className="modal show d-block" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
-                        <div className="modal-dialog">
-                            <div className="modal-content">
-                                <div className="modal-header">
-                                    <h5 className="modal-title">Neues Event erstellen</h5>
-                                    <button className="btn-close" onClick={() => setShowModal(false)}></button>
+                    {showModal && (
+                        <div className="modal show d-block" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
+                            <div className="modal-dialog">
+                                <div className="modal-content">
+                                    <div className="modal-header">
+                                        <h5 className="modal-title">Neues Event erstellen</h5>
+                                        <button className="btn-close" onClick={() => setShowModal(false)}></button>
+                                    </div>
+                                    <form onSubmit={handleCreate}>
+                                        <div className="modal-body">
+                                            <div className="mb-3">
+                                                <label>Titel</label>
+                                                <input
+                                                    type="text"
+                                                    className="form-control"
+                                                    onChange={(e) => setTitle(e.target.value)}
+                                                />
+                                            </div>
+                                            <div className="mb-3">
+                                                <label>Kurzbeschreibung</label>
+                                                <input
+                                                    type="text"
+                                                    className="form-control"
+                                                    onChange={(e) => setShortDescription(e.target.value)}
+                                                />
+                                            </div>
+                                            <div className="mb-3">
+                                                <label>Langbeschreibung</label>
+                                                <textarea
+                                                    className="form-control"
+                                                    onChange={(e) => setLongDescription(e.target.value)}
+                                                />
+                                            </div>
+
+                                            <div className="mb-3">
+                                                <label>Bild</label>
+                                                <input
+                                                    type="file"
+                                                    className="form-control"
+                                                    accept="image/*"
+                                                    onChange={(e) => setImage(e.target.files[0])}
+                                                />
+                                            </div>
+
+                                        </div>
+                                        <div className="modal-footer">
+                                            <button type="button" className="btn btn-secondary" onClick={() => setShowModal(false)}>
+                                                Abbrechen
+                                            </button>
+                                            <button type="submit" className="btn btn-primary">
+                                                Erstellen
+                                            </button>
+                                        </div>
+                                    </form>
                                 </div>
-                                <form onSubmit={handleCreate}>
-                                    <div className="modal-body">
-                                        <div className="mb-3">
-                                            <label>Titel</label>
-                                            <input
-                                                type="text"
-                                                className="form-control"
-                                                onChange={(e) => setTitle(e.target.value)}
-                                            />
-                                        </div>
-                                        <div className="mb-3">
-                                            <label>Kurzbeschreibung</label>
-                                            <input
-                                                type="text"
-                                                className="form-control"
-                                                onChange={(e) => setShortDescription(e.target.value)}
-                                            />
-                                        </div>
-                                        <div className="mb-3">
-                                            <label>Langbeschreibung</label>
-                                            <textarea
-                                                className="form-control"
-                                                onChange={(e) => setLongDescription(e.target.value)}
-                                            />
-                                        </div>
-
-                                        <div className="mb-3">
-                                            <label>Bild</label>
-                                            <input
-                                                type="file"
-                                                className="form-control"
-                                                accept="image/*"
-                                                onChange={(e) => setImage(e.target.files[0])}
-                                            />
-                                        </div>
-
-                                    </div>
-                                    <div className="modal-footer">
-                                        <button type="button" className="btn btn-secondary" onClick={() => setShowModal(false)}>
-                                            Abbrechen
-                                        </button>
-                                        <button type="submit" className="btn btn-primary">
-                                            Erstellen
-                                        </button>
-                                    </div>
-                                </form>
                             </div>
                         </div>
-                    </div>
-                )}
+                    )}
 
-                {showEditModal && editEvent && (
-                    <div className="modal show d-block" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
-                        <div className="modal-dialog">
-                            <div className="modal-content">
-                                <div className="modal-header">
-                                    <h5 className="modal-title">Event bearbeiten</h5>
-                                    <button className="btn-close" onClick={() => setShowEditModal(false)}></button>
+                    {showEditModal && editEvent && (
+                        <div className="modal show d-block" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
+                            <div className="modal-dialog">
+                                <div className="modal-content">
+                                    <div className="modal-header">
+                                        <h5 className="modal-title">Event bearbeiten</h5>
+                                        <button className="btn-close" onClick={() => setShowEditModal(false)}></button>
+                                    </div>
+                                    <form onSubmit={handleUpdate}>
+                                        <div className="modal-body">
+                                            <div className="mb-3">
+                                                <label>Titel</label>
+                                                <input
+                                                    type="text"
+                                                    className="form-control"
+                                                    value={editEvent.title}
+                                                    onChange={(e) => setEditEvent({ ...editEvent, title: e.target.value })}
+                                                />
+                                            </div>
+                                            <div className="mb-3">
+                                                <label>Kurzbeschreibung</label>
+                                                <input
+                                                    type="text"
+                                                    className="form-control"
+                                                    value={editEvent.short_description}
+                                                    onChange={(e) => setEditEvent({ ...editEvent, short_description: e.target.value })}
+                                                />
+                                            </div>
+                                            <div className="mb-3">
+                                                <label>Langbeschreibung</label>
+                                                <textarea
+                                                    className="form-control"
+                                                    value={editEvent.long_description}
+                                                    onChange={(e) => setEditEvent({ ...editEvent, long_description: e.target.value })}
+                                                />
+                                            </div>
+                                        </div>
+                                        <div className="modal-footer">
+                                            <button type="button" className="btn btn-secondary" onClick={() => setShowEditModal(false)}>
+                                                Abbrechen
+                                            </button>
+                                            <button type="submit" className="btn btn-primary">
+                                                Speichern
+                                            </button>
+                                        </div>
+                                    </form>
                                 </div>
-                                <form onSubmit={handleUpdate}>
-                                    <div className="modal-body">
-                                        <div className="mb-3">
-                                            <label>Titel</label>
-                                            <input
-                                                type="text"
-                                                className="form-control"
-                                                value={editEvent.title}
-                                                onChange={(e) => setEditEvent({ ...editEvent, title: e.target.value })}
-                                            />
-                                        </div>
-                                        <div className="mb-3">
-                                            <label>Kurzbeschreibung</label>
-                                            <input
-                                                type="text"
-                                                className="form-control"
-                                                value={editEvent.short_description}
-                                                onChange={(e) => setEditEvent({ ...editEvent, short_description: e.target.value })}
-                                            />
-                                        </div>
-                                        <div className="mb-3">
-                                            <label>Langbeschreibung</label>
-                                            <textarea
-                                                className="form-control"
-                                                value={editEvent.long_description}
-                                                onChange={(e) => setEditEvent({ ...editEvent, long_description: e.target.value })}
-                                            />
-                                        </div>
-                                    </div>
-                                    <div className="modal-footer">
-                                        <button type="button" className="btn btn-secondary" onClick={() => setShowEditModal(false)}>
-                                            Abbrechen
-                                        </button>
-                                        <button type="submit" className="btn btn-primary">
-                                            Speichern
-                                        </button>
-                                    </div>
-                                </form>
                             </div>
                         </div>
-                    </div>
-                )}
+                    )}
+                </div>
             </div>
         </div>
-    )
+            )
 }
 
-export default MyEvents
+            export default MyEvents

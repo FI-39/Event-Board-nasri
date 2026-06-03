@@ -8,7 +8,7 @@ import {
     FaTwitter,
     FaGithub
 } from "react-icons/fa"
-import draw1 from '../assets/draw1.png'
+import loginBg from '../assets/login.jpg'
 
 function Login ({ onLogin }) {
     const [email, setEmail] = useState('')
@@ -37,7 +37,11 @@ function Login ({ onLogin }) {
     }
 
     return (
-        <section className="min-vh-100 bg-light d-flex align-items-center">
+        <section className="min-vh-100 d-flex align-items-center" style={{
+            backgroundImage: `url(${loginBg})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+        }}>
             <div className="container">
                 <div className="row justify-content-center">
                     <div className="col-md-6 col-lg-5">

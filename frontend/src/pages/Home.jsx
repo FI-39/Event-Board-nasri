@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
-import heroBg from '../assets/home.jpg'
+import homeBg from '../assets/home.jpg'
 
 function Home() {
     return (
         <div style={{
-            backgroundImage: `url(${heroBg})`,
+            backgroundImage: `url(${homeBg})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             minHeight: '100vh'
